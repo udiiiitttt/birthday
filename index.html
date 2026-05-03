@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #ff1e3c, #ff6b81);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 🔐 Password Screen */
+#lock {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: #ff1e3c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+}
+
+/* 🎬 Intro */
+#intro {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: #ff1e3c;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Main */
+.container {
+  padding: 50px 20px;
+}
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: none;
+  background: white;
+  color: #ff1e3c;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Slideshow */
+.slideshow img {
+  width: 250px;
+  border-radius: 15px;
+}
+
+/* 💖 Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* 🧱 Pixel LEGO heart */
+.pixel-heart {
+  width: 20px;
+  height: 20px;
+  background: red;
+  position: fixed;
+  animation: floatUp 6s linear infinite;
+  box-shadow:
+    20px 0 red, 40px 0 red,
+    0 20px red, 20px 20px red, 40px 20px red, 60px 20px red,
+    20px 40px red, 40px 40px red;
+}
+
+/* 🎁 Final screen */
+#final {
+  display: none;
+  margin-top: 30px;
+  font-size: 1.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 Password -->
+<div id="lock">
+  <h2>Enter Password 💌</h2>
+  <p>(Hint: Your birthday 😌)</p>
+  <input type="password" id="pass">
+  <button onclick="checkPass()">Unlock ❤️</button>
+</div>
+
+<!-- 🎬 Intro -->
+<div id="intro">
+  <h1>Hey Baby ❤️</h1>
+  <p>I made something just for you…</p>
+  <button onclick="start()">Open 💖</button>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💖 Main -->
+<div class="container">
+
+<h1>🎂 Happy Birthday ❤️</h1>
+<h2>[DASHH]</h2>
+
+<p>
+You’re my favorite person…  
+and obviously my cutuest LEGO piece 🧱❤️
+</p>
+
+<!-- 💌 Letters -->
+<button onclick="toggle('l1')">letter 1 💌</button>
+<div id="l1" class="hidden">
+I am so happy to have you in my life…  
+You make everything feel so soft and happy ❤️
+</div>
+
+<button onclick="toggle('l2')">letter 2 💖</button>
+<div id="l2" class="hidden">
+Your smile, your voice, your cutu funny faces…  
+everything about you is my favorite 😌
+</div>
+
+<button onclick="toggle('l3')">letter 3</button>
+<div id="l3" class="hidden">
+its my favourite human beings burthdayyyy yayaya lovee uu sooo muchhh qtuuuu❤️
+</div>
+
+<!-- 📸 Slideshow -->
+<h3>Our Memories 📸</h3>
+<div class="slideshow">
+  <img id="slide" src="photo1.jpg">
+</div>
+
+<!-- 🎁 Surprise -->
+<button onclick="finalSurprise()">Final Surprise 🎁</button>
+<div id="final">
+  HAPPIEST BIRTHDAY MY CUTU PATUTU MUNCHKIN...YAYAYAA less goo mere qtuuu ka birthday agya...Mera ye pyaaru sa dash 20 years ka hogya hehehe but merko tohh tu hmesha bs ek chotu sa bacha hi lgega( hn height me bhi..hehe) ..jo aise qtuu faces banata rehta hae..merko aise chedhta rehta hae..aur obvv  itni pyaari baate krta hae 💖I AM SOO SOO LUCKY TO HAVE A PERSON LIKE U IN MY LIFE .sirf teri presence se hi sb theek hojata..sb shi hojata hae..merko nhi lgta merko koi bhi kbhi bhi itna happy kr skta jitna tu krta hae..koi bhi itna achhe se samjh skta jitne achhe se tu samjhta..like i never imagined ki meri life me koi itna achha banda aa payega..🎂✨mere saare fake scenarios..vo filmy sapne old Bollywood romance sb kuch aise sach hoga kbhi nhi socha tha maine..vo aise kehte hae na ki tu meri duniya hae..ik cringe hae..but literally u do mean the world to me..i can't even imagine my life without  you..pik mai kbhi kbhi thoda sa gussa dila deti hu terko,pareshan krti hu, shyd hurt bhi krti hu bht baar, but un sbsee  zyadaa bhttt zyada ,mai terse pyaar krti hu..ye sb ldadai vgera toh aati jati rehti but hmesha yaad rkhio these things will never affect my LOVE for you and how much I love...and the bond we share.Tere sath merko bhtt bht achha lgta hae like jaise hm pas bhi na ho na but kuch bhi ho bura ya achha merko pta hae terse bs baat bhi krungi na shi hojaungi achha lgne lgega...baat ky I mean terko dekhke hi..tu jaise samjhata hae , samjhta hae., ekdum aise lgta hae mai aise choti si bachhi hu..like i am so damn sure ki merse zyada tu merko janta hae atp idk kaise but hn ik funny hae thoda..(isme emojis nhi aare but mai hasri hu)..I MEANNN KAISEEE MTLBB KAISE KOI ITNA ACHHA HO SKTA..EK TOH ITNA CUTE ,HANDSOME, SEXXYY, GURGOREOUS,CHOCLATE KJAISA TASTYY, USKE SATH SATH ITNA UNDERSTANDING, MATURE ,SAMJHNE WALA INSAAN KAISEE HAE TUU..AWWWW I LOVEE SOOO SOO MUCHHH MYY DASHHIIPASHII RASMALAII ..THANKYOU FOR BEING MY SAFE PLACE...FOR LOVING ME IN ALL SITUATIONS ...FOR UNDERSTANDING ME EVEN WHEN I WAS THE HARDEST TO UNDERSTAND ...FOR BEING MY SAFE PLACE...FOR MAKING ME BVELIVE THAT ACTUAL LOVE DO EXIST...THANKYOU FOR COMING IN MY LIFE..FOR BEING THERE FOR ME ALWAYS WHENEVER I NEEDED..FOR SUPPORTING ME IN EVERUTHING I DID..FOR CORRECTION MY MISTAKES WHERE I WAS WRONG...THANKYOUU FOR COMING IN MY AND MAKING IT THE BEST ONEE...I LOVEEEE YOUU BHTTT BHTT BHTT INFINITY TIMES ZYADAAA ,MERE BHANGRA PARTNER FOREVER AND EVERRR...HAPPY BIRTHDAY MY LOVE❤️
+</div>
+
+</div>
+
+<script>
+/* 🔐 Password */
+let correctPassword = "2305"; // 👉 CHANGE THIS
+
+function checkPass() {
+  let input = document.getElementById("pass").value;
+  if(input === correctPassword) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("intro").style.display = "flex";
+  } else {
+    alert("Wrong password 😏 try again");
+  }
+}
+
+/* 🎬 Start */
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("music").play();
+}
+
+/* 💌 Toggle */
+function toggle(id) {
+  let el = document.getElementById(id);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+/* 📸 Slideshow */
+let imgs = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i = 0;
+setInterval(()=>{
+  i = (i+1)%imgs.length;
+  document.getElementById("slide").src = imgs[i];
+},3000);
+
+/* 💖 Hearts */
+function heart(){
+  let h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+
+/* 🧱 LEGO hearts */
+function pixel(){
+  let p=document.createElement("div");
+  p.className="pixel-heart";
+  p.style.left=Math.random()*100+"vw";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),6000);
+}
+setInterval(pixel,1200);
+
+/* 🎁 Final */
+function finalSurprise(){
+  document.getElementById("final").style.display="block";
+}
+</script>
+
+</body>
+</html>
